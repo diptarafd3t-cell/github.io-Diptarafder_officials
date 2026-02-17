@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dip-Tarafder™ | Global Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@1,900&family=Playwrite+NZ+Guides&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --accent-orange: #FF8C00;
+            --primary-purple: #6D28D9;
+            --surface-dark: #0A0A0B;
+            --text-main: #F4F4F5;
+            --text-dim: #A1A1AA;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            --max-width: 1400px;
+        }
+
+        /* Smooth Scroll & Reset */
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--surface-dark); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+
+        .container { max-width: var(--max-width); margin: 0 auto; width: 100%; padding: 0 5%; }
+
+        /* --- NAVIGATION --- */
+        nav { 
+            position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1.5rem 0; 
+            background: rgba(10, 10, 11, 0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border);
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand-group { display: flex; align-items: center; gap: 25px; }
+        .logo { font-weight: 800; font-size: 1.6rem; letter-spacing: -1px; color: var(--accent-orange); text-decoration: none; }
+        .social-link { color: var(--text-dim); font-size: 1.3rem; transition: var(--transition); text-decoration: none; }
+        .social-link:hover { color: var(--accent-orange); transform: translateY(-3px); }
+
+        /* --- HERO SECTION --- */
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; background: radial-gradient(circle at 80% 20%, #2D0A50, transparent), #000; overflow: hidden; padding-top: 80px; }
+        .hero .container { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        
+        .hero-profile { 
+            flex-shrink: 0;
+            width: 450px; height: 450px; 
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; 
+            /* LINKED TO YOUR REPO IMAGE */
+            background: url('IMG_20260211_182145.jpg') center/cover;
+            box-shadow: 0 0 100px rgba(109, 40, 217, 0.2); 
+            animation: morph 8s ease-in-out infinite; 
+            border: 2px solid var(--glass-border); 
+        }
+
+        @keyframes morph { 0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; } 50% { border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%; } }
+
+        .hero-text { flex: 1; }
+        .hero-text h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; letter-spacing: -4px; line-height: 0.9; text-transform: uppercase; margin: 15px 0; }
+        .hero-tag { font-family: 'Playwrite NZ Guides', cursive; font-size: 1.4rem; color: var(--primary-purple); }
+
+        /* --- EXPERTISE GRID --- */
+        .need-me { padding: 120px 0; background: #000; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .card { background: var(--glass); border: 1px solid var(--glass-border); padding: 50px; border-radius: 30px; transition: var(--transition); display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px; }
+        .card i { font-size: 2.5rem; color: var(--accent-orange); margin-bottom: 20px; }
+        .card:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-12px); border-color: var(--primary-purple); }
+        .card-large { grid-column: span 2; }
+
+        /* --- BUTTON MASTER --- */
+        .btn-master { background: linear-gradient(45deg, var(--primary-purple), #9333EA); color: white; padding: 22px 55px; border: none; border-radius: 100px; font-weight: 800; text-transform: uppercase; cursor: pointer; transition: var(--transition); box-shadow: 0 10px 35px rgba(109, 40, 217, 0.4); text-decoration: none; display: inline-block; font-size: 0.9rem; letter-spacing: 1px; }
+        .btn-master:hover { transform: scale(1.05); filter: brightness(1.1); }
+        
+        /* --- CONTACT SECTION --- */
+        .contact-container { background: #0A0A0B; padding: 120px 0; border-top: 1px solid var(--glass-border); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+        .input-group input, .input-group textarea { background: var(--glass); border: 1px solid var(--glass-border); color: white; padding: 22px; border-radius: 15px; width: 100%; margin-bottom: 20px; font-family: inherit; font-size: 1rem; outline: none; transition: 0.3s; }
+        .input-group input:focus, .input-group textarea:focus { border-color: var(--accent-orange); background: rgba(255,255,255,0.06); }
+
+        /* --- RESPONSIVE LOGIC --- */
+        @media (max-width: 1100px) {
+            .hero .container { flex-direction: column-reverse; text-align: center; }
+            .hero-profile { width: 320px; height: 320px; }
+            .grid { grid-template-columns: 1fr 1fr; }
+            .card-large { grid-column: span 2; }
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .card-large { grid-column: span 1; }
+            .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+            .hero-text h1 { font-size: 3.5rem; }
+            .hero-profile { width: 280px; height: 280px; }
+            .nav-brand-group { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="nav-brand-group">
+                <a href="#" class="logo">DIP-TARAFDER™</a>
+                <a href="https://www.linkedin.com/in/love-maker-188a6a328" target="_blank" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://wa.me/8801704235825" target="_blank" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            <a href="mailto:diptarafd3t@gmail.com" class="btn-master" style="padding: 12px 30px; font-size: 0.75rem;">Hire Me</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <span class="hero-tag">#Dip Tarafder.Official</span>
+                <h1 style="font-family: 'Playfair Display'; color: var(--accent-orange); text-transform: none; font-style: italic;">master</h1>
+                <h1>Programmer</h1>
+                <p style="color: var(--text-dim); font-size: 1.2rem; margin: 25px 0 40px 0; letter-spacing: 1px;">High And Digital Architecht engineer</p>
+                <a href="#contact" class="btn-master">Miss_me?</a>
+            </div>
+            <div class="hero-profile"></div>
+        </div>
+    </section>
+
+    <section class="need-me">
+        <div class="container">
+            <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 70px;">Expertise Grid</h2>
+            <div class="grid">
+                <div class="card card-large"><i class="fa-solid fa-layer-group"></i><h3>Systems Architecture</h3><p>Designer of high-scale performance backends for the modern web.</p></div>
+                <div class="card"><i class="fa-solid fa-code"></i><h3>Core Dev/github.</h3><p>my exp. across various frameworks and txt.cmplx</p></div>
+                <div class="card"><i class="fa-solid fa-cloud"></i><h3>Cloud Ops</h3><p>Next-generation serverless infrastructure.</p></div>
+                <div class="card card-large"><i class="fa-solid fa-microchip"></i><h3>AI Integration</h3><p>neural networks and smart business</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-container" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <h2 style="font-family: 'Playfair Display'; font-size: clamp(3rem, 6vw, 5rem); color: var(--accent-orange); line-height: 1;">Let's <br>Connect.</h2>
+                    <p style="color: var(--text-dim); font-size: 1.3rem; margin-top: 30px;">Available for Anything/projects.</p>
+                </div>
+                <form class="input-group">
+                    <input type="text" placeholder="you'r-Name" required>
+                    <input type="email" placeholder="you'r-mail" required>
+                    <textarea rows="5" placeholder="Tell Me Now..." required></textarea>
+                    <button type="submit" class="btn-master" style="width: 100%;">🗞️just a text🏹</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 100px 0; border-top: 1px solid var(--glass-border); text-align: center; color: var(--text-dim);">
+        <div class="container">
+            <p style="letter-spacing: 2px; font-weight: 600;">&copy; 2026 DIP-TARAFDER™ ~PROJECT:ALPHA.IN-RELEASED🔴</p>
+        </div>
+    </footer>
+
+</body>
+</html>
